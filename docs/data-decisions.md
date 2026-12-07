@@ -1,6 +1,6 @@
 # Data decisions
 
-Record of the data-quality checks run on the `staging` layer and of the scope rules applied in the `clean` layer. The code is in `sql/01_staging/` (`03_data_quality_checks.sql` and `04_clean_views.sql`).
+Record of the data-quality checks run on the `staging` layer and of the scope rules applied in the `clean` layer. The code is in `sql/01_staging/` (`03_data_quality_checks.sql` and `04_clean_views.sql`) and, for the territorial dimension, in `sql/02_dimensions/`.
 
 ## What we found
 
@@ -36,6 +36,28 @@ Record of the data-quality checks run on the `staging` layer and of the scope ru
 | With a review | 95,560 |
 
 Tests performed: `orders_base` has exactly one row per order, with no duplication.
+
+## Stage 2: territorial dimension (IBGE)
+
+Olist only gives the customer's city name and state. To add population and area, each city is matched to an IBGE municipality code (`sql/02_dimensions/`).
+
+**Sources:** IBGE Brazilian Territorial Division (DTB) 2025 for the municipality list (5,571 rows, 27 states) and the 2022 Census aggregates by municipality for population and area (5,570 municipalities, 203,080,756 residents). The one municipality in the DTB list without Census data is Boa Esperança do Norte (MT).
+
+**Matching rule:** the city name is normalized (lowercase, no accents, only letters and digits) and joined with the state. Both the Olist name and the IBGE name go through the same function, `ibge.normalize_name`.
+
+**Result:**
+
+| Measure | Value |
+|---|---|
+| Distinct (city, state) pairs in scope | 4,270 |
+| Pairs matched to an IBGE municipality | 3,993 |
+| Orders in scope | 96,203 |
+| Orders matched | 95,613 (**99.39%**) |
+| Orders without a match | 590 (0.61%) |
+
+**Why some cities do not match** (top unmatched cities by orders): spelling or typing errors (e.g. `piumhii`), the official IBGE name differs from the common one (e.g. `parati` vs. Paraty, `embu` vs. Embu das Artes, `santana do livramento` vs. Sant'Ana do Livramento, `espigao do oeste` vs. Espigão D'Oeste, `santa isabel do para` vs. Santa Izabel do Pará) and, for several of the others, localities that are probably districts or neighborhoods of a municipality and not municipalities themselves.
+
+**Decision:** keep the unmatched orders in the logistics metrics (they have state and freight data) and leave them out only of analyses that need municipality-level IBGE data, flagging them as `is_matched = false`. No manual fixes: the potential gain is small (under 1% of orders) and manual fixes are hard to audit. Matching quality is reported with each result that uses it.
 
 ## Known limitations
 
