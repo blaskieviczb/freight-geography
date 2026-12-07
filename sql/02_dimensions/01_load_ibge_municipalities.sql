@@ -34,7 +34,7 @@ CREATE TABLE ibge.municipalities (
 
 -- Load checks
 -- Expected: 5571 rows, 5571 distinct codes, 27 states
--- (5570 municipalities + the district of Fernando de Noronha, as listed by IBGE)
+-- (the DTB 2025 list; the 2022 Census covers 5570 of them, see script 02)
 SELECT COUNT(*)                          AS row_count,
        COUNT(DISTINCT municipality_code) AS distinct_codes,
        COUNT(DISTINCT uf)                AS states

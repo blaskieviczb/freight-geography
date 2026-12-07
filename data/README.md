@@ -31,6 +31,14 @@ The loading script is `sql/01_staging/02_load_staging.sql`.
 
 The loading script is `sql/02_dimensions/01_load_ibge_municipalities.sql`.
 
-### Population (2022 Census) and municipal GDP
+### Population and area (2022 Census)
 
-Download instructions will be added as these sources are loaded in Stage 2.
+1. Download the basic municipality aggregates (CSV, zipped, ~320 KB): <https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Agregados_por_Setores_Censitarios/Agregados_por_Municipio_csv/Agregados_por_municipios_basico_BR_20260520.zip>
+2. Unzip `Agregados_por_municipios_basico_BR.csv` (separator `;`, Latin-1 encoding, decimal comma).
+3. Keep 5 columns and save as `data/ibge_census2022_population.csv` (UTF-8, decimal point): `municipality_code` (`CD_MUN`), `municipality_name` (`NM_MUN`), `uf_code` (`CD_UF`), `population_2022` (`v0001`, total residents) and `area_km2` (`AREA_KM2`).
+
+The loading script is `sql/02_dimensions/02_load_ibge_population.sql`.
+
+### Municipal GDP
+
+Download instructions will be added when this source is loaded.
