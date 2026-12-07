@@ -1,16 +1,16 @@
 -- =====================================================================
--- Projeto: A geografia do frete
--- Etapa 1 - Staging: criação das tabelas brutas
--- Banco: geografia_frete (PostgreSQL)
+-- Project: The Geography of Freight
+-- Stage 1 - Staging: create the raw tables
+-- Database: PostgreSQL
 --
--- Princípio: na camada staging, TODAS as colunas entram como TEXT.
--- Isso evita erros de carga por formato inesperado e preserva o dado
--- original. A conversão de tipos (datas, números) é feita depois,
--- nas views de limpeza, de forma documentada.
+-- Principle: in the staging layer, ALL columns are loaded as TEXT.
+-- This avoids load errors caused by unexpected formats and preserves
+-- the original data. Type conversion (dates, numbers) happens later,
+-- in the cleaning views, in a documented way.
 --
--- ATENÇÃO: confira os nomes das colunas com o cabeçalho de cada CSV
--- antes de rodar. Se algum nome for diferente, ajuste aqui.
--- Script reexecutável: apaga e recria as tabelas de staging.
+-- NOTE: check the column names against the header of each CSV before
+-- running. If a name differs, adjust it here.
+-- Re-runnable script: drops and recreates the staging tables.
 -- =====================================================================
 
 CREATE SCHEMA IF NOT EXISTS staging;
@@ -76,7 +76,7 @@ CREATE TABLE staging.orders (
     order_estimated_delivery_date  TEXT
 );
 
--- Obs.: o CSV original usa "lenght" (sic) em vez de "length".
+-- Note: the original CSV spells "lenght" (sic) instead of "length".
 DROP TABLE IF EXISTS staging.products;
 CREATE TABLE staging.products (
     product_id                   TEXT,

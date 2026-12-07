@@ -1,73 +1,75 @@
-# A geografia do frete
+# The Geography of Freight
 
-**Onde a logística pesa no bolso e na satisfação do cliente no e-commerce brasileiro**
+**Where logistics weighs on the wallet and on customer satisfaction in Brazilian e-commerce**
 
-> 🚧 **Status: em desenvolvimento.** Este repositório está sendo construído em etapas. O checklist no final mostra o andamento.
+> 🚧 **Status: in development.** This repository is being built in stages. The checklist at the bottom shows the progress.
 
-## Problema de negócio
+## Business problem
 
-Uma plataforma de e-commerce atende clientes em todas as regiões do Brasil, mas não tem uma visão integrada de **onde os custos de frete e os problemas de entrega coincidem com experiências de compra piores**. Sem essa visão, é difícil decidir onde concentrar esforços de melhoria logística.
+An e-commerce platform serves customers in every region of Brazil, but it has no integrated view of **where shipping costs and delivery problems coincide with worse purchase experiences**. Without that view, it is hard to decide where to focus logistics improvements.
 
-## Pergunta central
+## Central question
 
-> **Quais mercados apresentam os maiores atritos logísticos e devem ser priorizados para melhorias na experiência de compra?**
+> **Which markets show the highest logistics friction and should be prioritized for improvements to the purchase experience?**
 
-## Hipóteses
+## Hypotheses
 
-Formuladas antes da análise, para serem testadas (e eventualmente refutadas):
+Formulated before the analysis, to be tested (and possibly refuted):
 
-1. **H1:** o atraso na entrega está associado a avaliações piores em todas as regiões, mas com intensidade diferente entre elas.
-2. **H2:** o frete pesa mais em regiões distantes dos polos de vendedores, mesmo depois de controlar por categoria e peso do produto.
-3. **H3:** mercados com pior desempenho logístico tendem a ter menor renda e infraestrutura (indicadores territoriais do IBGE).
+1. **H1:** delivery delays are associated with lower review scores in every region, but with different intensity across regions.
+2. **H2:** freight weighs more in regions far from seller hubs, even after controlling for product category and weight.
+3. **H3:** markets with weaker logistics performance tend to have lower income and weaker infrastructure (territorial indicators from IBGE, the Brazilian statistics institute).
 
-## Dados
+## Data
 
-| Fonte | Uso |
+| Source | Use |
 |---|---|
-| [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) (Kaggle) | Pedidos, itens, frete, prazos, avaliações, clientes, vendedores e geolocalização (2016-2018) |
-| IBGE | Indicadores territoriais por município (população, PIB, renda) |
+| [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) (Kaggle) | Orders, items, freight, delivery dates, reviews, customers, sellers and geolocation (2016-2018) |
+| IBGE | Territorial indicators by municipality (population, GDP, income) |
 
-Os arquivos de dados **não** estão versionados neste repositório. Veja `data/README.md` para instruções de download.
+The data files are **not** versioned in this repository. See [`data/README.md`](data/README.md) for download instructions.
 
-## Abordagem
+## Approach
 
-1. **SQL (PostgreSQL):** ingestão, limpeza, dimensão territorial e views analíticas de indicadores logísticos.
-2. **Power BI:** modelo estrela, medidas DAX e dashboard executivo com duas páginas (diagnóstico geográfico e relação entre logística, satisfação e prioridades).
-3. **Matriz de priorização:** score que combina frete relativo, atraso, avaliações negativas e volume de pedidos, com análise de sensibilidade dos pesos.
-4. **Interpretação territorial:** leitura dos resultados à luz de indicadores socioeconômicos regionais.
+1. **SQL (PostgreSQL):** ingestion, cleaning, territorial dimension and analytical views with logistics indicators.
+2. **Power BI:** star schema, DAX measures and an executive dashboard with two pages (geographic diagnosis, and the relationship between logistics, satisfaction and priorities).
+3. **Prioritization matrix:** a score combining relative freight cost, delays, negative reviews and order volume, with a sensitivity analysis of the weights.
+4. **Territorial interpretation:** reading the results in light of regional socioeconomic indicators.
 
-## Estrutura do repositório
+Scope and data-quality decisions are documented in [`docs/data-decisions.md`](docs/data-decisions.md).
+
+## Repository structure
 
 ```
 geografia-do-frete/
-├── data/        # dados brutos (não versionados)
+├── data/            # raw data (not versioned)
 ├── sql/
 │   ├── 01_staging/
-│   ├── 02_dimensoes/
-│   ├── 03_metricas/
-│   └── 04_views_powerbi/
-├── docs/        # modelo de dados e dicionário de dados
-├── powerbi/     # dashboard
-└── imagens/     # capturas de tela
+│   ├── 02_dimensions/
+│   ├── 03_metrics/
+│   └── 04_powerbi_views/
+├── docs/            # data decisions, data model and data dictionary
+├── powerbi/         # dashboard
+└── images/          # screenshots
 ```
 
-## Limitações
+## Limitations
 
-- Os dados da Olist cobrem **2016-2018**. O projeto é um estudo de caso histórico: o método é replicável com dados atuais, mas os resultados não descrevem o mercado de hoje.
-- A associação entre indicadores territoriais e desempenho logístico é entre **regiões**, não entre indivíduos, e não implica causalidade.
-- Avaliações de clientes estão sujeitas a viés de resposta.
+- The Olist data covers **2016-2018**. The project is a historical case study: the method can be replicated with current data, but the results do not describe today's market.
+- The association between territorial indicators and logistics performance is observed between **regions**, not individuals, and does not imply causality.
+- Customer reviews are subject to response bias.
 
-## Andamento
+## Progress
 
-- [x] Etapa 0: organização do repositório
-- [X] Etapa 1: ingestão e qualidade dos dados
-- [ ] Etapa 2: dimensão territorial (IBGE)
-- [ ] Etapa 3: métricas logísticas
-- [ ] Etapa 4: análise das hipóteses
-- [ ] Etapa 5: matriz de priorização
-- [ ] Etapa 6: dashboard no Power BI
-- [ ] Etapa 7: interpretação e recomendação
+- [x] Stage 0: repository setup
+- [x] Stage 1: data ingestion and quality checks
+- [ ] Stage 2: territorial dimension (IBGE)
+- [ ] Stage 3: logistics metrics
+- [ ] Stage 4: hypothesis analysis
+- [ ] Stage 5: prioritization matrix
+- [ ] Stage 6: Power BI dashboard
+- [ ] Stage 7: interpretation and recommendation
 
-## Autoria
+## Author
 
-Bruna Stall Blaskievicz · www.linkedin.com/in/brunablaskievicz
+Bruna Stall Blaskievicz · [LinkedIn](https://www.linkedin.com/in/brunablaskievicz)

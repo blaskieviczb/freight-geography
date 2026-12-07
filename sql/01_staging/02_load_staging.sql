@@ -1,17 +1,17 @@
 -- =====================================================================
--- Projeto: A geografia do frete
--- Etapa 1 - Staging: carga dos CSVs da Olist
+-- Project: The Geography of Freight
+-- Stage 1 - Staging: load the Olist CSV files
 --
--- Como executar (no psql / SQL Shell), a partir da raiz do repositório:
---   \cd 'C:/caminho/para/geografia-do-frete'
---   \i sql/01_staging/02_carregar_staging.sql
+-- How to run (in psql / the pgAdmin PSQL Tool), from the repository root:
+--   \cd 'C:/path/to/your/repository'
+--   \i sql/01_staging/02_load_staging.sql
 --
--- Pré-requisitos:
---   * tabelas criadas por 01_criar_tabelas_staging.sql
---   * CSVs da Olist dentro da pasta data/ (sem subpasta)
+-- Prerequisites:
+--   * tables created by 01_create_staging_tables.sql
+--   * the Olist CSV files inside the data/ folder (no subfolder)
 --
--- Observação: \copy é um comando do psql (lê o arquivo no SEU
--- computador) e precisa ficar em uma única linha.
+-- Note: \copy is a psql command (it reads the file on YOUR computer)
+-- and must stay on a single line.
 -- =====================================================================
 
 \copy staging.customers FROM 'data/olist_customers_dataset.csv' WITH (FORMAT csv, HEADER true, ENCODING 'UTF8')
@@ -24,8 +24,8 @@
 \copy staging.sellers FROM 'data/olist_sellers_dataset.csv' WITH (FORMAT csv, HEADER true, ENCODING 'UTF8')
 \copy staging.product_category_translation FROM 'data/product_category_name_translation.csv' WITH (FORMAT csv, HEADER true, ENCODING 'UTF8')
 
--- Conferência rápida da carga (contagem de linhas por tabela)
-SELECT 'customers' AS tabela, COUNT(*) AS linhas FROM staging.customers
+-- Quick load check (row count per table)
+SELECT 'customers' AS table_name, COUNT(*) AS row_count FROM staging.customers
 UNION ALL SELECT 'geolocation', COUNT(*) FROM staging.geolocation
 UNION ALL SELECT 'order_items', COUNT(*) FROM staging.order_items
 UNION ALL SELECT 'order_payments', COUNT(*) FROM staging.order_payments
