@@ -41,7 +41,7 @@ Scope and data-quality decisions are documented in [`docs/data-decisions.md`](do
 ## Repository structure
 
 ```
-geografia-do-frete/
+freight-geography/
 ├── data/            # raw data (not versioned)
 ├── sql/
 │   ├── 01_staging/
@@ -63,7 +63,7 @@ geografia-do-frete/
 
 - [x] Stage 0: repository setup
 - [x] Stage 1: data ingestion and quality checks
-- [ ] Stage 2: territorial dimension (IBGE)
+- [x] Stage 2: territorial dimension (IBGE)
 - [ ] Stage 3: logistics metrics
 - [ ] Stage 4: hypothesis analysis
 - [ ] Stage 5: prioritization matrix
