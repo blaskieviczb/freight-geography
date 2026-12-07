@@ -23,4 +23,14 @@ The loading script is `sql/01_staging/02_load_staging.sql`.
 
 ## IBGE data
 
-Municipality list, population (2022 Census) and municipal GDP. Download instructions will be added in Stage 2.
+### Municipality list (Brazilian Territorial Division, DTB 2025)
+
+1. Download `DTB_2025.zip` from IBGE: <https://geoftp.ibge.gov.br/organizacao_do_territorio/estrutura_territorial/divisao_territorial/2025/DTB_2025.zip>
+2. Open `RELATORIO_DTB_BRASIL_2025_MUNICIPIOS.xls` (sheet `DTB_Municípios`). The table header is on row 7.
+3. Save the municipality table as `data/ibge_municipalities_2025.csv` (UTF-8) with these columns: `municipality_code`, `municipality_name`, `uf`, `uf_code`, `uf_name`, `intermediate_region_code`, `intermediate_region_name`, `immediate_region_code`, `immediate_region_name`. The state abbreviation (`uf`) is added from the 2-digit state code, because the IBGE file only has the state name.
+
+The loading script is `sql/02_dimensions/01_load_ibge_municipalities.sql`.
+
+### Population (2022 Census) and municipal GDP
+
+Download instructions will be added as these sources are loaded in Stage 2.
